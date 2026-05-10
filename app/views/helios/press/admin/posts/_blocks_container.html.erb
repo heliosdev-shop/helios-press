@@ -1,0 +1,27 @@
+<div id="blocks-container" data-helios-press-blocks-target="blocksContainer">
+  <!-- Placeholder at the top -->
+  <div class="block-placeholder"
+       data-helios-press-blocks-target="placeholder"
+       data-position="0"
+       data-action="click->helios-press-blocks#addBlock
+                    dragover->helios-press-blocks#handlePlaceholderDragOver
+                    dragleave->helios-press-blocks#handlePlaceholderDragLeave
+                    drop->helios-press-blocks#handlePlaceholderDrop">
+    <div class="placeholder-line"></div>
+  </div>
+
+  <% post.blocks.each do |block| %>
+    <%= render "helios/press/admin/blocks/block", block: block, post: post %>
+
+    <!-- Placeholder after each block -->
+    <div class="block-placeholder"
+         data-helios-press-blocks-target="placeholder"
+         data-position="<%= block.position + 1 %>"
+         data-action="click->helios-press-blocks#addBlock
+                      dragover->helios-press-blocks#handlePlaceholderDragOver
+                      dragleave->helios-press-blocks#handlePlaceholderDragLeave
+                      drop->helios-press-blocks#handlePlaceholderDrop">
+      <div class="placeholder-line"></div>
+    </div>
+  <% end %>
+</div>

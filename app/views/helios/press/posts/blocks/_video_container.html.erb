@@ -1,0 +1,12 @@
+<% if Helios::Press.videos_enabled? && block.respond_to?(:video) && block.video.present? %>
+  <% video = block.video %>
+  <div class="video-block mb-5">
+    <% if video.name.present? %>
+      <h3 class="h5 mb-3"><%= video.name %></h3>
+    <% end %>
+
+    <div class="video-player-wrapper">
+      <%= video.player_component.html_safe %>
+    </div>
+  </div>
+<% end %>

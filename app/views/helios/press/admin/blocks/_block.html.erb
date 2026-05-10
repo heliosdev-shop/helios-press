@@ -1,0 +1,25 @@
+<div id="block-<%= block.id %>"
+     class="content-block"
+     data-helios-press-blocks-target="block"
+     data-block-id="<%= block.id %>">
+
+  <!-- Drag handle in left margin -->
+  <div class="drag-handle">
+    <i class="bi bi-grip-vertical"></i>
+  </div>
+
+  <div class="block-content">
+    <% case block.block_type %>
+    <% when "text" %>
+      <%= render "helios/press/admin/blocks/text_block", block: block, post: post %>
+    <% when "image_container" %>
+      <%= render "helios/press/admin/blocks/image_block", block: block, post: post %>
+    <% when "video_container" %>
+      <% if Helios::Press.videos_enabled? %>
+        <%= render "helios/press/admin/blocks/video_block", block: block, post: post %>
+      <% else %>
+        <div class="alert alert-warning mb-0">Video blocks require the helios-videos gem.</div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-8">
+      <h1 class="mb-4">Edit Post</h1>
+
+      <!-- Basic Post Info -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <%= render "form", post: @post %>
+        </div>
+      </div>
+
+      <!-- Blocks Editor -->
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Content Blocks</h5>
+        </div>
+        <div class="card-body">
+          <div data-controller="helios-press-blocks" data-helios-press-blocks-post-id-value="<%= @post.id %>" data-helios-press-blocks-base-url-value="<%= helios_press.admin_post_blocks_path(@post) %>">
+            <%= render "blocks_container", post: @post %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

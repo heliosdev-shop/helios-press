@@ -1,0 +1,47 @@
+<div data-controller="helios-press-image-block"
+     data-helios-press-image-block-id-value="<%= block.id %>"
+     data-helios-press-image-block-post-id-value="<%= post.id %>"
+     data-helios-press-image-block-base-url-value="<%= helios_press.admin_post_block_images_path(post, block) %>"
+     data-helios-press-image-block-block-url-value="<%= helios_press.admin_post_block_path(post, block) %>"
+     class="image-block-container">
+
+  <!-- Block Controls -->
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <div class="d-flex align-items-center gap-2">
+      <label class="form-label mb-0 small">Images per row:</label>
+      <select class="form-select form-select-sm"
+              style="width: auto;"
+              data-action="change->helios-press-image-block#updateColumns"
+              data-helios-press-image-block-target="columnsSelect">
+        <% (1..6).each do |n| %>
+          <option value="<%= n %>" <%= "selected" if (block.columns || 3) == n %>><%= n %></option>
+        <% end %>
+      </select>
+    </div>
+    <button type="button"
+            class="btn btn-sm btn-danger"
+            data-action="click->helios-press-blocks#deleteBlock">
+      Delete Block
+    </button>
+  </div>
+
+  <!-- Images Grid -->
+  <div class="images-grid"
+       data-helios-press-image-block-target="grid"
+       data-columns="<%= block.columns || 3 %>"
+       style="--grid-columns: <%= block.columns || 3 %>;">
+    <% block.block_images.each do |block_image| %>
+      <%= render "helios/press/admin/blocks/image_item", block_image: block_image, block: block, post: post %>
+    <% end %>
+
+    <!-- Dropzone as a grid item -->
+    <div class="image-dropzone"
+         data-helios-press-image-block-target="dropzone"
+         data-action="dragover->helios-press-image-block#handleDragOver
+                      dragleave->helios-press-image-block#handleDragLeave
+                      drop->helios-press-image-block#handleDrop">
+      <i class="bi bi-plus-circle"></i>
+      <p>Drop to add</p>
+    </div>
+  </div>
+</div>

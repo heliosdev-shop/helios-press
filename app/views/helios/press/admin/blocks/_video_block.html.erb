@@ -1,0 +1,43 @@
+<% if block.respond_to?(:video) && block.video.present? %>
+  <% video = block.video %>
+  <div data-controller="helios-video-block"
+       data-helios-video-block-video-id-value="<%= video.id %>"
+       class="video-block-container">
+    <!-- Block Controls -->
+    <div class="d-flex justify-content-end mb-2">
+      <button type="button"
+              class="btn btn-sm btn-danger"
+              data-action="click->helios-press-blocks#deleteBlock">
+        Delete Block
+      </button>
+    </div>
+
+    <!-- Video Name (editable) -->
+    <div class="mb-3">
+      <!-- View Mode -->
+      <div class="name-view"
+           data-action="click->helios-video-block#editName"
+           style="cursor: pointer; padding: 0.5rem; border: 1px solid transparent; border-radius: 0.25rem;">
+        <%= video.name.presence || "Click to add name..." %>
+      </div>
+
+      <!-- Edit Mode -->
+      <div class="name-edit d-none">
+        <input type="text"
+               class="form-control form-control-sm"
+               value="<%= video.name %>"
+               placeholder="Enter video name..."
+               data-action="blur->helios-video-block#saveName keydown.enter->helios-video-block#saveName keydown.esc->helios-video-block#cancelName">
+      </div>
+    </div>
+
+    <!-- Video Player -->
+    <div class="video-player-wrapper">
+      <%= video.player_component.html_safe %>
+    </div>
+  </div>
+<% else %>
+  <div class="alert alert-warning mb-0">
+    No video found for this block.
+  </div>
+<% end %>

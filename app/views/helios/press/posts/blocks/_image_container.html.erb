@@ -1,0 +1,18 @@
+<div class="image-block mb-5">
+  <div class="images-grid" style="--grid-columns: <%= block.columns || 3 %>;">
+    <% block.block_images.each do |block_image| %>
+      <div class="image-item">
+        <% if block_image.file.attached? %>
+          <%= image_tag block_image.file.variant(resize_to_limit: [1200, 1200]),
+                    class: "img-fluid rounded",
+                    alt: block_image.caption.presence || "" %>
+        <% end %>
+        <% if block_image.caption.present? %>
+          <p class="image-caption text-muted mt-2 small">
+            <%= block_image.caption %>
+          </p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

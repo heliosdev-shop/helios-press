@@ -1,0 +1,48 @@
+<%= form_with(model: post, url: post.persisted? ? helios_press.admin_post_path(post) : helios_press.admin_posts_path, local: true) do |form| %>
+  <% if post.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h4>
+      <ul class="mb-0">
+        <% post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, "Title", class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", placeholder: "Enter post title" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :slug, "Slug", class: "form-label" %>
+    <%= form.text_field :slug, class: "form-control", placeholder: "abc/xyz" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" %>
+    <%= form.text_area :description, class: "form-control", rows: 3, placeholder: "Brief description for social media previews" %>
+    <div class="form-text">This description will appear when the post is shared on social media</div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :keywords, class: "form-label" %>
+    <%= form.text_field :keywords, class: "form-control", placeholder: "Separate keywords with commas" %>
+  </div>
+
+  <div class="mb-3">
+    <div class="form-check">
+      <%= form.check_box :published, class: "form-check-input" %>
+      <%= form.label :published, "Published", class: "form-check-label" %>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= form.submit "Save", class: "btn btn-primary" %>
+    <% if post.persisted? && !post.published? %>
+      <%= form.submit "Publish Now", name: "publish", class: "btn btn-success", data: { turbo_confirm: "Publish this post now?" } %>
+    <% end %>
+    <%= link_to "Cancel", helios_press.admin_posts_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

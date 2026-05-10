@@ -1,0 +1,231 @@
+/* Helios Press - Block Editor Styles */
+
+.block-placeholder {
+  position: relative;
+  height: 16px;
+  margin: 16px 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.block-placeholder .placeholder-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: transparent;
+  transition: all 0.2s ease;
+  transform: translateY(-50%);
+}
+
+.block-placeholder:hover .placeholder-line,
+.block-placeholder.drag-over .placeholder-line {
+  height: 4px;
+  background-color: #0d6efd;
+  box-shadow: 0 0 8px rgba(13, 110, 253, 0.3);
+}
+
+.content-block {
+  position: relative;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  margin: 0 0 0 2.5rem;
+  padding: 1rem;
+  transition: box-shadow 0.2s ease;
+}
+
+.content-block:hover {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.content-block .drag-handle {
+  position: absolute;
+  left: -2.5rem;
+  top: 0.5rem;
+  cursor: grab;
+  color: #6c757d;
+  font-size: 1.25rem;
+  padding: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.content-block .drag-handle:active {
+  cursor: grabbing;
+}
+
+.content-block .drag-handle:hover {
+  color: #495057;
+}
+
+.content-block .block-content {
+  min-height: 50px;
+}
+
+.block-ghost {
+  opacity: 0.4;
+  background-color: #f8f9fa;
+}
+
+.block-dragging {
+  opacity: 0.8;
+  cursor: grabbing;
+}
+
+/* Block View/Edit Mode */
+.block-view-mode {
+  min-height: 50px;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.block-view-mode:hover {
+  background-color: #f8f9fa;
+}
+
+.block-view-mode p:last-child {
+  margin-bottom: 0;
+}
+
+.block-edit-mode trix-editor {
+  min-height: 100px;
+}
+
+/* Image Block */
+.image-block-container .images-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns, 3), 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.image-block-container .image-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.image-block-container .image-wrapper {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background-color: #f8f9fa;
+}
+
+.image-block-container .image-wrapper .block-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-block-container .image-wrapper .image-delete {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.image-block-container .image-wrapper:hover .image-delete {
+  opacity: 1;
+}
+
+.image-block-container .image-caption .caption-view {
+  min-height: 1.5rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: #6c757d;
+  transition: background-color 0.2s ease;
+}
+
+.image-block-container .image-caption .caption-view:hover {
+  background-color: #f8f9fa;
+}
+
+.image-block-container .image-caption .caption-edit input {
+  font-size: 0.875rem;
+}
+
+.image-block-container .image-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 1rem;
+  border: 2px dashed #dee2e6;
+  border-radius: 0.375rem;
+  background-color: #f8f9fa;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.image-block-container .image-dropzone i {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.image-block-container .image-dropzone p {
+  margin: 0;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.image-block-container .image-dropzone:hover,
+.image-block-container .image-dropzone.drag-over {
+  border-color: #0d6efd;
+  background-color: rgba(13, 110, 253, 0.05);
+  color: #0d6efd;
+}
+
+.image-ghost {
+  opacity: 0.4;
+}
+
+/* Public Post View */
+.post {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.post .post-header {
+  border-bottom: 2px solid #dee2e6;
+  padding-bottom: 1.5rem;
+}
+
+.post .post-header h1 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.post .post-content .text-block {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #212529;
+}
+
+.post .post-content .image-block .images-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns, 3), 1fr);
+  gap: 1.5rem;
+}
+
+.post .post-content .image-block .images-grid .image-item img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.post .post-content .image-block .images-grid .image-item .image-caption {
+  font-size: 0.875rem;
+  font-style: italic;
+  text-align: center;
+}

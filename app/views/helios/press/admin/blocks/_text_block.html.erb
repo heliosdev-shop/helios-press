@@ -1,0 +1,39 @@
+<div data-controller="helios-press-text-block"
+     data-helios-press-text-block-id-value="<%= block.id %>"
+     data-helios-press-text-block-post-id-value="<%= post.id %>"
+     data-helios-press-text-block-base-url-value="<%= helios_press.admin_post_block_path(post, block) %>"
+     data-helios-press-text-block-mode-value="view">
+
+  <!-- View Mode -->
+  <div data-helios-press-text-block-target="viewMode"
+       data-action="dblclick->helios-press-text-block#enterEditMode"
+       class="block-view-mode">
+    <% if block.content.present? %>
+      <%= helios_press_process_rich_text_links(block.content) %>
+    <% else %>
+      <p class="text-muted fst-italic">Double-click to add content...</p>
+    <% end %>
+  </div>
+
+  <!-- Edit Mode -->
+  <div data-helios-press-text-block-target="editMode" class="block-edit-mode d-none">
+    <%= form_with(model: block,
+                  url: helios_press.admin_post_block_path(post, block),
+                  data: { helios_press_text_block_target: "form" }) do |f| %>
+      <%= f.rich_text_area :content,
+                          data: { helios_press_text_block_target: "editor" },
+                          class: "form-control mb-2" %>
+      <div class="d-flex gap-2">
+        <%= f.submit "Save", class: "btn btn-primary btn-sm", data: { action: "click->helios-press-text-block#save" } %>
+        <button type="button"
+                class="btn btn-secondary btn-sm"
+                data-action="click->helios-press-text-block#cancelEdit">Cancel</button>
+        <button type="button"
+                class="btn btn-danger btn-sm"
+                data-action="click->helios-press-blocks#deleteBlock">
+          Delete
+        </button>
+      </div>
+    <% end %>
+  </div>
+</div>
