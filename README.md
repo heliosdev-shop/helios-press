@@ -32,6 +32,9 @@ Helios::Press.configure do |config|
   # Parent controller for admin views (must provide authentication)
   config.admin_parent_controller = "Admin::BaseController"
 
+  # Parent controller for public views (blog index/show)
+  config.public_parent_controller = "ApplicationController"
+
   # Optional slug prefix for posts
   config.post_slug_prefix = nil  # e.g., "blog/" for /blog/my-post
 
@@ -49,16 +52,40 @@ end
 
 ## Routes
 
-Mount the engine:
+Helios::Press provides three independent engines that you can mount wherever you want:
 
 ```ruby
-mount Helios::Press::Engine, at: "/helios_press"
+# Admin block editor — mount behind your auth
+mount Helios::Press::Admin::Engine, at: "/admin/press"
+
+# Public blog index/show — mount at your preferred public path
+mount Helios::Press::Public::Engine, at: "/blog"
+
+# API for external post ingestion
+mount Helios::Press::Api::Engine, at: "/api/press"
 ```
 
-This provides:
-- **Admin UI**: `/helios_press/admin/posts` - Full block editor
-- **API**: `POST /helios_press/api/posts` - Ingest posts from external sources
-- **Public**: Define your own catch-all route pointing to `Helios::Press::PostsController#show`
+Mount only the engines you need. For example, if you only want the admin editor and will build your own public views:
+
+```ruby
+mount Helios::Press::Admin::Engine, at: "/admin/press"
+```
+
+### Routes provided
+
+**Admin Engine:**
+- `GET /` — Posts list
+- `GET /posts/new` — New post form
+- `GET /posts/:id/edit` — Block editor
+- `POST/PATCH/DELETE /posts/:id` — CRUD
+- Block and image sub-resources
+
+**Public Engine:**
+- `GET /` — Published posts index
+- `GET /:slug` — Single post view
+
+**API Engine:**
+- `POST /posts` — Upsert a post by `external_id`
 
 ## JavaScript Setup
 
@@ -69,15 +96,11 @@ import {
   HeliosPressBlocksController,
   HeliosPressTextBlockController,
   HeliosPressImageBlockController
-} from "helios-press"
+} from "helios/press"
 
 application.register("helios-press-blocks", HeliosPressBlocksController)
 application.register("helios-press-text-block", HeliosPressTextBlockController)
 application.register("helios-press-image-block", HeliosPressImageBlockController)
-
-// If using helios-videos:
-import { HeliosVideoBlockController } from "helios-videos"
-application.register("helios-video-block", HeliosVideoBlockController)
 ```
 
 **npm dependencies** (add to your host app's package.json):
@@ -86,13 +109,35 @@ application.register("helios-video-block", HeliosVideoBlockController)
 - `@rails/activestorage`
 - `trix` and `@rails/actiontext`
 
+### Vite
+
+If your host app uses Vite, add an alias so Vite can resolve the gem's JavaScript:
+
+```typescript
+// vite.config.mts
+resolve: {
+  alias: {
+    'helios/press': resolve(__dirname, '/path/to/helios-press/app/javascript/helios/press'),
+  },
+},
+```
+
+When using a local path gem, point to the local checkout. When using the published gem, point to the installed gem path (e.g., via `bundle show helios-press`).
+
 ## CSS
 
-Include the block editor styles in your asset pipeline:
+Include the block editor styles in your stylesheet:
 
-```css
-/* In your application CSS */
-@import "helios/press/blocks";
+```scss
+@import 'helios_press_blocks';
+```
+
+You can either symlink or copy the file from the gem:
+
+```bash
+# Symlink (local development)
+ln -s /path/to/helios-press/app/assets/stylesheets/helios/press/blocks.css \
+      app/assets/stylesheets/_helios_press_blocks.scss
 ```
 
 ## Block Types
@@ -103,7 +148,7 @@ Include the block editor styles in your asset pipeline:
 
 ## API Ingestion
 
-POST to `/helios_press/api/posts` with `X-API-Key` header:
+POST to your mounted API path with `X-API-Key` header:
 
 ```json
 {

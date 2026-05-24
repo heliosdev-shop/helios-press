@@ -3,9 +3,26 @@
     <% block.block_images.each do |block_image| %>
       <div class="image-item">
         <% if block_image.file.attached? %>
-          <%= image_tag block_image.file.variant(resize_to_limit: [1200, 1200]),
-                    class: "img-fluid rounded",
-                    alt: block_image.caption.presence || "" %>
+          <% if block_image.svg? %>
+            <%= image_tag url_for(block_image.file),
+                      class: "img-fluid rounded",
+                      alt: block_image.caption.presence || "" %>
+          <% elsif block_image.document? %>
+            <div class="document-download text-center p-3">
+              <i class="bi <%= block_image.file.content_type.include?('pdf') ? 'bi-file-earmark-pdf' : 'bi-file-earmark-word' %>" style="font-size: 3rem;"></i>
+              <p class="mt-2 mb-0">
+                <%= link_to block_image.file.filename, url_for(block_image.file), download: true %>
+              </p>
+            </div>
+          <% elsif block_image.variable? %>
+            <%= image_tag block_image.file.variant(resize_to_limit: [1200, 1200]),
+                      class: "img-fluid rounded",
+                      alt: block_image.caption.presence || "" %>
+          <% else %>
+            <%= image_tag url_for(block_image.file),
+                      class: "img-fluid rounded",
+                      alt: block_image.caption.presence || "" %>
+          <% end %>
         <% end %>
         <% if block_image.caption.present? %>
           <p class="image-caption text-muted mt-2 small">

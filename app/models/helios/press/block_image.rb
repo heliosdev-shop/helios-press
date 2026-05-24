@@ -11,6 +11,24 @@ module Helios
       validates :file, presence: true
 
       acts_as_list scope: :block
+
+      DOCUMENT_CONTENT_TYPES = %w[
+        application/pdf
+        application/msword
+        application/vnd.openxmlformats-officedocument.wordprocessingml.document
+      ].freeze
+
+      def svg?
+        file.attached? && file.content_type == "image/svg+xml"
+      end
+
+      def document?
+        file.attached? && DOCUMENT_CONTENT_TYPES.include?(file.content_type)
+      end
+
+      def variable?
+        file.attached? && file.variable?
+      end
     end
   end
 end

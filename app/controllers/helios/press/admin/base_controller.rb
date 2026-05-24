@@ -1,8 +1,7 @@
 module Helios
   module Press
     module Admin
-      class BaseController < ::ApplicationController
-        layout "helios/press/admin"
+      class BaseController < Helios::Press.configuration.admin_parent_controller.constantize
       end
     end
   end

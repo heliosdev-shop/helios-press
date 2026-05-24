@@ -1,4 +1,4 @@
-<%= form_with(model: post, url: post.persisted? ? helios_press.admin_post_path(post) : helios_press.admin_posts_path, local: true) do |form| %>
+<%= form_with(model: post, url: post.persisted? ? helios_press_admin.post_path(post) : helios_press_admin.posts_path, local: true) do |form| %>
   <% if post.errors.any? %>
     <div class="alert alert-danger">
       <h4><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h4>
@@ -43,6 +43,6 @@
     <% if post.persisted? && !post.published? %>
       <%= form.submit "Publish Now", name: "publish", class: "btn btn-success", data: { turbo_confirm: "Publish this post now?" } %>
     <% end %>
-    <%= link_to "Cancel", helios_press.admin_posts_path, class: "btn btn-secondary" %>
+    <%= link_to "Cancel", helios_press_admin.posts_path, class: "btn btn-secondary" %>
   </div>
 <% end %>

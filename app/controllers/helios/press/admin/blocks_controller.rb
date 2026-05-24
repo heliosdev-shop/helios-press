@@ -30,7 +30,7 @@ module Helios
 
             # Handle video upload for video_container blocks (when helios-videos is present)
             if @block.video_container? && params[:video_signed_id].present? && Helios::Press.videos_enabled?
-              video = Helios::Videos::Video.new(name: params[:video_name], block: @block)
+              video = Helios::Videos.video_class.new(name: params[:video_name], block: @block)
               video.video_file.attach(params[:video_signed_id])
               video.save!
             end

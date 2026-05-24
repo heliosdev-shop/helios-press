@@ -1,7 +1,7 @@
 <div data-controller="helios-press-text-block"
      data-helios-press-text-block-id-value="<%= block.id %>"
      data-helios-press-text-block-post-id-value="<%= post.id %>"
-     data-helios-press-text-block-base-url-value="<%= helios_press.admin_post_block_path(post, block) %>"
+     data-helios-press-text-block-base-url-value="<%= helios_press_admin.post_block_path(post, block) %>"
      data-helios-press-text-block-mode-value="view">
 
   <!-- View Mode -->
@@ -18,7 +18,7 @@
   <!-- Edit Mode -->
   <div data-helios-press-text-block-target="editMode" class="block-edit-mode d-none">
     <%= form_with(model: block,
-                  url: helios_press.admin_post_block_path(post, block),
+                  url: helios_press_admin.post_block_path(post, block),
                   data: { helios_press_text_block_target: "form" }) do |f| %>
       <%= f.rich_text_area :content,
                           data: { helios_press_text_block_target: "editor" },

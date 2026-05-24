@@ -1,0 +1,21 @@
+<div class="container my-5">
+  <h1>Blog</h1>
+
+  <% if @posts.any? %>
+    <% @posts.each do |post| %>
+      <article class="mb-4">
+        <h2><%= link_to post.name, helios_press_public.post_path(post.slug) %></h2>
+        <p class="text-muted">
+          <time datetime="<%= post.updated_at.iso8601 %>">
+            <%= post.updated_at.strftime("%m/%d/%y") %>
+          </time>
+        </p>
+        <% if post.description.present? %>
+          <p><%= post.description %></p>
+        <% end %>
+      </article>
+    <% end %>
+  <% else %>
+    <p>No posts yet.</p>
+  <% end %>
+</div>

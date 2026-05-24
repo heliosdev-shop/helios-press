@@ -23,7 +23,7 @@ module Helios
           @post = Post.new(post_params)
 
           if @post.save
-            redirect_to helios_press.edit_admin_post_path(@post), notice: "Post was successfully created."
+            redirect_to helios_press_admin.edit_post_path(@post), notice: "Post was successfully created."
           else
             render :new, status: :unprocessable_entity
           end
@@ -42,7 +42,7 @@ module Helios
           end
 
           if @post.update(update_params)
-            redirect_to helios_press.edit_admin_post_path(@post), notice: success_message
+            redirect_to helios_press_admin.edit_post_path(@post), notice: success_message
           else
             render :edit, status: :unprocessable_entity
           end
@@ -50,7 +50,7 @@ module Helios
 
         def destroy
           @post.destroy
-          redirect_to helios_press.admin_posts_path, notice: "Post was successfully deleted."
+          redirect_to helios_press_admin.posts_path, notice: "Post was successfully deleted."
         end
 
         private
@@ -63,8 +63,8 @@ module Helios
           params.require(:post).permit(:name, :published, :slug, :keywords, :description)
         end
 
-        def helios_press
-          Helios::Press::Engine.routes.url_helpers
+        def helios_press_admin
+          Helios::Press::Admin::Engine.routes.url_helpers
         end
       end
     end
