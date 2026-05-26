@@ -8,7 +8,11 @@ module Helios
       has_one_attached :file
 
       validates :position, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
-      validates :file, presence: true
+      validates :file, presence: true, unless: :reference_key?
+
+      def reference_key?
+        reference_key.present?
+      end
 
       acts_as_list scope: :block
 

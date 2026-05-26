@@ -157,10 +157,30 @@ POST to your mounted API path with `X-API-Key` header:
   "slug": "my-post-title",
   "description": "Meta description",
   "keywords": "keyword1, keyword2",
-  "body_html": "<p>Post content...</p>",
-  "published": true
+  "body_html": "<p>Post content with <img src=\"https://example.com/photo.jpg\"> tags...</p>",
+  "published": true,
+  "images": [
+    {
+      "reference_key": "hero1",
+      "url": "https://example.com/hero.jpg",
+      "alt": "Hero image",
+      "caption": "Photo credit: Example"
+    }
+  ]
 }
 ```
+
+### Image Ingestion
+
+When a post is ingested via the API, all images in `body_html` are automatically downloaded, stored via ActiveStorage (e.g., to S3), and the `<img>` src attributes are rewritten to local proxy URLs. This ensures no external image hotlinking in published posts.
+
+Two modes are supported:
+
+1. **Explicit references**: Use `src="helios://image/<reference_key>"` in your `body_html` and provide the actual download URL in the `images` array. The ingestor matches them by `reference_key`.
+
+2. **Auto-import**: Any `src="https://..."` URL in `body_html` is automatically downloaded. Images are deduplicated by a SHA256 hash of the URL path (ignoring query strings/signatures), so re-ingesting the same image with different signed URLs won't create duplicates.
+
+Images are stored as `BlockImage` records with ActiveStorage attachments and served via `rails_storage_proxy_path`. Failed downloads are logged and skipped (soft failure — the original src is preserved).
 
 ## License
 

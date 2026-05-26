@@ -19,6 +19,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "rails", ">= 8.0"
   spec.add_dependency "acts_as_list", ">= 1.0"
+  spec.add_dependency "nokogiri", ">= 1.13"
   spec.add_dependency "helios-videos"
   spec.add_dependency "helios-sitemap"
 end

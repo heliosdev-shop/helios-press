@@ -2,7 +2,7 @@ module Helios
   module Press
     module Api
       class PostsController < Helios::Press::Api::BaseController
-        # POST /api/v1/posts
+        # POST /api/press/posts
         # Upsert a post by external_id. Payload shape:
         # {
         #   "external_id":       "helios-blog-post-draft-4821",
@@ -10,9 +10,18 @@ module Helios
         #   "slug":              "...",
         #   "keywords":          "...",
         #   "description":       "...",
-        #   "body_html":         "...",
-        #   "published":         true
+        #   "body_html":         "<p>Content with <img src=\"https://...\"> tags...</p>",
+        #   "published":         true,
+        #   "images":            [
+        #     { "reference_key": "hero1", "url": "https://...", "alt": "...", "caption": "..." }
+        #   ]
         # }
+        #
+        # Images in body_html are automatically downloaded, stored via ActiveStorage,
+        # and their src attributes rewritten to local proxy URLs. Two modes:
+        #   1. Explicit: use src="helios://image/<reference_key>" in body_html and
+        #      provide the download URL in the images array.
+        #   2. Auto: any src="https://..." in body_html is downloaded automatically.
         def create
           external_id = params[:external_id].to_s
           return render json: { error: "external_id is required" }, status: :bad_request if external_id.blank?
@@ -27,18 +36,15 @@ module Helios
             published: ActiveModel::Type::Boolean.new.cast(params[:published])
           )
 
-          # If body_html is provided, create/update a single text block with the content
-          if params[:body_html].present?
-            if post.persisted?
-              # Update or create the first text block
-              text_block = post.blocks.find_by(block_type: "text") || post.blocks.build(block_type: "text", position: 0)
-              text_block.content = params[:body_html]
-            else
-              post.blocks.build(block_type: "text", position: 0, content: params[:body_html])
-            end
-          end
-
           post.save!
+
+          if params[:body_html].present?
+            ingestor = ImageIngestor.new(post)
+            ingestor.call(
+              body_html: params[:body_html],
+              images_payload: params[:images] || []
+            )
+          end
 
           render json: {
             ok: true,
