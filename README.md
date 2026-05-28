@@ -89,9 +89,12 @@ mount Helios::Press::Admin::Engine, at: "/admin/press"
 
 ## JavaScript Setup
 
-Register the Stimulus controllers in your host app:
+Register the Stimulus controllers in your host app. You **must** also import `trix` and `@rails/actiontext` — without these imports, the rich text editor will not render in text blocks:
 
 ```javascript
+import 'trix'
+import '@rails/actiontext'
+
 import {
   HeliosPressBlocksController,
   HeliosPressTextBlockController,
@@ -107,7 +110,7 @@ application.register("helios-press-image-block", HeliosPressImageBlockController
 - `sortablejs`
 - `@hotwired/stimulus`
 - `@rails/activestorage`
-- `trix` and `@rails/actiontext`
+- `trix` and `@rails/actiontext` — **required** for text block editing
 
 ### Vite
 
