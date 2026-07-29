@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Helios press</title>
+  <title><%= content_for?(:title) ? yield(:title) : (Helios::Press.configuration.site_name.presence || "Helios press") %></title>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 

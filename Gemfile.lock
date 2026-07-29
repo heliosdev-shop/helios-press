@@ -1,7 +1,7 @@
 PATH
   remote: ../helios-sitemap
   specs:
-    helios-sitemap (0.1.0)
+    helios-sitemap (0.2)
       aws-sdk-s3 (>= 1.0)
       rails (>= 8.0)
       sitemap_generator (~> 6.3)
@@ -9,17 +9,18 @@ PATH
 PATH
   remote: ../helios-videos
   specs:
-    helios-videos (0.1.0)
+    helios-videos (0.3)
       jwt (>= 2.0)
       rails (>= 8.0)
 
 PATH
   remote: .
   specs:
-    helios-press (0.1.0)
+    helios-press (0.4)
       acts_as_list (>= 1.0)
       helios-sitemap
       helios-videos
+      nokogiri (>= 1.13)
       rails (>= 8.0)
 
 GEM

@@ -38,6 +38,11 @@ Helios::Press.configure do |config|
   # Optional slug prefix for posts
   config.post_slug_prefix = nil  # e.g., "blog/" for /blog/my-post
 
+  # SEO / social metadata
+  config.site_name = "My Blog"                          # og:site_name and <title> fallback
+  config.twitter_site = "@myhandle"                     # twitter:site card handle
+  config.default_image_url = nil                        # fallback og:image when a post has no image
+
   # API authentication (for external post ingestion)
   # Default: checks X-API-Key header against BLOG_INGEST_API_KEY env var
   config.api_authentication = ->(controller) {
