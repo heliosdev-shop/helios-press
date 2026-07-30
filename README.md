@@ -55,6 +55,34 @@ Helios::Press.configure do |config|
 end
 ```
 
+## SEO (helios-seo)
+
+helios-press delegates the entire page `<head>` — meta description, canonical,
+robots, Open Graph, Twitter cards, and the JSON-LD graph — to
+[helios-seo](../helios-seo), which it depends on. Press only supplies the
+per-post share image; the post `show` view calls
+`helios_seo_tags(@post, title: false)` (the layout keeps ownership of `<title>`).
+
+Integration checklist:
+
+1. **Configure helios-seo** in `config/initializers/helios_seo.rb` — set
+   `site_name`, `site_url`, `author`, `twitter_site` / `twitter_creator`, and
+   `default_og_image`. These now live in helios-seo; the old
+   `Helios::Press` SEO settings (`twitter_site`, `default_image_url`) are
+   superseded. (`config.site_name` on Press is still used as the layout
+   `<title>` fallback.)
+2. **Layout** — make sure your layout yields `:head` inside `<head>`. The
+   bundled Press layout already does.
+3. **Per-post share image** — authors can upload a "Social share image" in the
+   post form to override; otherwise the post's banner (its first image block) is
+   used. Falls back to helios-seo's site-wide `default_og_image`. Requires
+   ActiveStorage (already used by Press image blocks).
+4. **Canonical URLs** default to `"{site_url}/{slug}"`, which matches the public
+   `get ":slug"` route when the Public engine is mounted at root. On a subpath
+   mount, set `config.canonical_url` in the helios-seo initializer.
+5. **`/llms.txt`** (optional) — mount `Helios::Seo::Engine` at root to serve it;
+   set `config.llms_posts = -> { Helios::Press::Post.published.reverse_sorted }`.
+
 ## Routes
 
 Helios::Press provides three independent engines that you can mount wherever you want:
@@ -189,6 +217,21 @@ Two modes are supported:
 2. **Auto-import**: Any `src="https://..."` URL in `body_html` is automatically downloaded. Images are deduplicated by a SHA256 hash of the URL path (ignoring query strings/signatures), so re-ingesting the same image with different signed URLs won't create duplicates.
 
 Images are stored as `BlockImage` records with ActiveStorage attachments and served via `rails_storage_proxy_path`. Failed downloads are logged and skipped (soft failure — the original src is preserved).
+
+## Releases
+
+### 0.5
+
+- SEO delegated to [helios-seo](../helios-seo) (new dependency). The post `show`
+  view now renders `helios_seo_tags(@post, title: false)` instead of the bundled
+  `_meta_tags` partial, adding a meta description, `robots`, and a JSON-LD graph
+  on top of the previous Open Graph / Twitter tags.
+- Removed `app/views/helios/press/posts/_meta_tags.html.erb` and
+  `app/helpers/helios/press/seo_helper.rb` (superseded by helios-seo).
+- `Post` gains an optional `og_image` attachment (a "Social share image" field in
+  the admin form) plus `Post#og_image_url`, which builds a stable, absolute
+  ActiveStorage proxy URL for the post's share image, falling back to the post's
+  banner (first image block). See the [SEO](#seo-helios-seo) section.
 
 ## License
 

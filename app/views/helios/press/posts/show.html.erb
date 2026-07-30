@@ -1,7 +1,9 @@
 <% content_for :title, @post.name %>
 
+<%# helios-seo renders the full head layer: description, canonical, robots, OG,
+    Twitter, and JSON-LD. title: false because the layout owns the <title>. %>
 <% content_for :head do %>
-  <%= render "helios/press/posts/meta_tags", post: @post %>
+  <%= helios_seo_tags(@post, title: false) %>
 <% end %>
 
 <div class="container my-5">

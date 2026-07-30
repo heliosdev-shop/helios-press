@@ -60,7 +60,7 @@ module Helios
         end
 
         def post_params
-          params.require(:post).permit(:name, :published, :slug, :keywords, :description)
+          params.require(:post).permit(:name, :published, :slug, :keywords, :description, :og_image)
         end
 
         def helios_press_admin

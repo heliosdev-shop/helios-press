@@ -5,6 +5,7 @@ gemspec
 
 gem "helios-videos", path: "../helios-videos"
 gem "helios-sitemap", path: "../helios-sitemap"
+gem "helios-seo", path: "../helios-seo"
 
 gem "puma"
 
