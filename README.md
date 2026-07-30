@@ -235,4 +235,4 @@ Images are stored as `BlockImage` records with ActiveStorage attachments and ser
 
 ## License
 
-Proprietary. All rights reserved.
+MIT License. See [MIT-LICENSE](MIT-LICENSE) for details.

@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.homepage    = "https://github.com/heliosdev-shop/helios-press"
   spec.summary     = "Multi-block blog post editor for Rails with drag-to-reorder"
   spec.description = "A Rails engine providing a WordPress-like block editor for blog posts. Supports text (ActionText), image stacks, and video blocks with drag-to-reorder."
-  spec.license     = "Nonstandard"
+  spec.license     = "MIT"
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = spec.homepage
